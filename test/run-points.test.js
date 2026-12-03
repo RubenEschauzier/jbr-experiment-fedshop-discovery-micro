@@ -4,12 +4,19 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const Path = require('node:path');
-const { dataCommand, selectPoints, health, parseArgs, imageProblems } = require('../scripts/run-points');
+const { dataCommand, microgenCommand, selectPoints, health, parseArgs, imageProblems } = require('../scripts/run-points');
 
 test('the data command runs microgen with the point\'s arguments', () => {
   assert.strictEqual(dataCommand([ 'b2', '--series', 'join', '--sigma', '0.01' ]),
-    'PYTHONPATH=../experiments-micro-benchmarks python3 -m microgen data b2 --series join --sigma 0.01 --out "$GENERATED"');
+    'docker run --rm --user "$(id -u):$(id -g)" -v "$GENERATED:/generated" rubeneschauzier/microgen:dev ' +
+    'data b2 --series join --sigma 0.01 --out /generated');
   assert.match(dataCommand([ 'b2', 'a b' ]), / 'a b' --out/u);
+});
+
+test('the experiment\'s commands run the same microgen image as the points', () => {
+  const template = JSON.parse(fs.readFileSync(Path.join(__dirname, '..', 'jbr-experiment.json.template'), 'utf8'));
+  assert.strictEqual(template.dataGenerationCommand, dataCommand([ 'b2', '--series', 'join', '--sigma', '0.01' ]));
+  assert.strictEqual(template.workloadGenerationCommand, microgenCommand('workload'));
 });
 
 test('points are selected by label', () => {
@@ -52,4 +59,7 @@ test('a point must run on the complete points\' images', () => {
   assert.strictEqual(imageProblems(runs, { image: 'engine', id: 'sha256:b' }).length, 1);
   assert.strictEqual(imageProblems(runs, {}, 'sha256:h').length, 1);
   assert.deepStrictEqual(imageProblems([], { image: 'engine', id: 'sha256:b' }, 'sha256:h'), []);
+  const microgen = [ { summary: { microgenImageId: 'sha256:m' } } ];
+  assert.deepStrictEqual(imageProblems(microgen, {}, undefined, 'sha256:m'), []);
+  assert.strictEqual(imageProblems(microgen, {}, undefined, 'sha256:n').length, 1);
 });
