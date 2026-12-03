@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "name": "jbr-experiment-fedshop-discovery-micro",
+  "dependencies": {
+    "@jbr-hook/sparql-endpoint-comunica": "^6.6.0",
+    "@rubeneschauzier/jbr-experiment-fedshop-discovery": "^0.4.0",
+    "cross-env": "^7.0.3",
+    "jbr": "^6.6.0"
+  },
+  "scripts": {
+    "jbr": "cross-env NODE_OPTIONS=--max-old-space-size=8192 jbr",
+    "validate": "jbr validate",
+    "points": "node scripts/run-points.js",
+    "test": "node --test test/*.test.js"
+  }
+}

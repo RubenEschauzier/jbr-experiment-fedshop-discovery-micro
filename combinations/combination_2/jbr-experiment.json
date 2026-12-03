@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/jbr/^6.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@rubeneschauzier/jbr-experiment-fedshop-discovery/^0.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@jbr-hook/sparql-endpoint-comunica/^6.0.0/components/context.jsonld"
+  ],
+  "@id": "urn:jbr:jbr-experiment-fedshop-discovery-micro:combination_2",
+  "@type": "ExperimentFedShopDiscovery",
+  "generatorImage": "rubeneschauzier/fedshop-discovery-generator:dev",
+  "virtuosoImage": "openlink/virtuoso-opensource-7@sha256:2c7453b3e401bca274f46972117a18cf1965c6b30afb9b8c86cb4340c0c9ba70",
+  "fedshopConfig": "experiments/bsbm/snakefile/config.yaml",
+  "configOverrides": "input/discovery-overrides.yaml",
+  "dataGenerationCommand": "PYTHONPATH=../experiments-micro-benchmarks python3 -m microgen data b2 --series join --sigma 0.01 --out \"$GENERATED\"",
+  "workloadGenerationCommand": "PYTHONPATH=../experiments-micro-benchmarks python3 -m microgen workload --out \"$GENERATED\"",
+  "queryForm": "plain",
+  "sourceNamespaces": true,
+  "queryInstances": [],
+  "endpointUrl": "http://localhost:3001/sparql",
+  "proxyControlPort": 3999,
+  "proxyRequestLog": false,
+  "serverLogLevel": "error",
+  "virtuosoBuffersMain": 340000,
+  "virtuosoBuffersKnown": 85000,
+  "virtuosoIriCacheSize": 10000000,
+  "readinessTimeout": 600,
+  "queryRunnerReplication": 5,
+  "queryRunnerWarmupRounds": 1,
+  "queryRunnerRequestDelay": 0,
+  "queryRunnerEndpointAvailabilityCheckTimeout": 1000,
+  "queryRunnerUrlParams": {},
+  "queryTimeoutFallback": 300000,
+  "hookSparqlEndpoint": {
+    "@id": "urn:jbr:jbr-experiment-fedshop-discovery-micro:combination_2:hookSparqlEndpoint",
+    "@type": "HookSparqlEndpointComunica",
+    "dockerfileClient": "input/dockerfiles/Dockerfile-client",
+    "resourceConstraints": {
+      "@type": "StaticDockerResourceConstraints",
+      "cpu_percentage": 100
+    },
+    "configClient": "input/configs/config-client-derived-extended.json",
+    "contextClient": "input/context-client.json",
+    "additionalBinds": [],
+    "clientPort": 3001,
+    "clientLogLevel": "error",
+    "queryTimeout": 180,
+    "maxMemory": 8192
+  }
+}

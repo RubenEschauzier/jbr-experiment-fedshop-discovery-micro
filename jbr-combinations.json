@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/jbr/^6.0.0/components/context.jsonld"
+  ],
+  "@id": "urn:jbr:jbr-experiment-fedshop-discovery-micro-combinations",
+  "@type": "FullFactorialCombinationProvider",
+  "commonGenerated": true,
+  "factors": {
+    "alg": [
+      "derived-pattern-only",
+      "derived",
+      "derived-extended",
+      "derived-bound",
+      "derived-bound-bind-trickling",
+      "derived-bound-no-threshold"
+    ]
+  }
+}
